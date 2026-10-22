@@ -3,15 +3,11 @@ package DPL1;
 public class PaintHouseManyColors {
     public static void main(String[] args) throws Exception {
 
-
         int [][] arr ={{1,5,7,2,3,4},{5,8,4,3,6,1},{3,2,9,7,2,3},{1,2,4,9,1,7}};
         int n = arr.length;
         int c = arr[0].length;
 
-
-
         int[][] dp = new int[arr.length][arr[0].length];
-
         for(int j = 0; j < arr[0].length; j++){
             dp[0][j] = arr[0][j];
         }

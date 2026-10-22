@@ -5,10 +5,6 @@
  */
 package DPL1;
 
-/**
- *
- * @author krish
- */
 public class CoinChangeCombination {
 
     public static void main(String[] args) {
