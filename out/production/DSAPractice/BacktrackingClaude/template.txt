@@ -1,0 +1,12 @@
+void backtrack(State state) {
+    if (isSolution(state)) {        // 1. Base case
+        save(state);
+        return;
+    }
+    for (Choice c : choicesFrom(state)) {
+        if (!isValid(c)) continue;  // 2. Prune bad choices early
+        make(c);                    // 3. CHOOSE
+        backtrack(state);           // 4. EXPLORE
+        undo(c);                    // 5. UN-CHOOSE (the "back" in backtracking)
+    }
+}
