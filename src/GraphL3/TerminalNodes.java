@@ -3,10 +3,10 @@ package GraphL3;
 import java.util.*;
 
 public class TerminalNodes {
-    private Map<Integer, List<Integer>> adjacencyList;
+    private Map<Integer, List<Integer>> al;
 
     public TerminalNodes() {
-        adjacencyList = new HashMap<>();
+        al = new HashMap<>();
     }
 
     public static void main(String[] args) {
@@ -23,15 +23,15 @@ public class TerminalNodes {
     }
 
     public void addEdge(int source, int destination) {
-        adjacencyList.putIfAbsent(source, new ArrayList<>());
-        adjacencyList.get(source).add(destination);
+        al.putIfAbsent(source, new ArrayList<>());
+        al.get(source).add(destination);
     }
 
     public void printTerminalNodes() {
-        Set<Integer> nodesWithOutgoingEdges = adjacencyList.keySet();
+        Set<Integer> nodesWithOutgoingEdges = al.keySet();
         Set<Integer> allNodes = new HashSet<>();
 
-        for (Map.Entry<Integer, List<Integer>> entry : adjacencyList.entrySet()) {
+        for (Map.Entry<Integer, List<Integer>> entry : al.entrySet()) {
             allNodes.add(entry.getKey());
             allNodes.addAll(entry.getValue());
         }

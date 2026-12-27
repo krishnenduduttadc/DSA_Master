@@ -22,15 +22,11 @@ class NoofOperationsToNetworkConnected {
     }
 
     public static void main(String[] args) {
-
         int V = 9;
-
         ArrayList<ArrayList<Pair>> adj = new ArrayList<>();
-
         for (int i = 0; i < V; i++) {
             adj.add(new ArrayList<>());
         }
-
         // helper to add undirected edge
         addEdge(adj, 0, 1);
         addEdge(adj, 0, 2);
@@ -40,11 +36,8 @@ class NoofOperationsToNetworkConnected {
         addEdge(adj, 4, 5);
         addEdge(adj, 5, 6);
         addEdge(adj, 7, 8);
-
         NoofOperationsToNetworkConnected obj = new NoofOperationsToNetworkConnected(V);
-
         int ans = obj.solve(V, adj);
-
         System.out.println("The number of operations needed: " + ans);
     }
 

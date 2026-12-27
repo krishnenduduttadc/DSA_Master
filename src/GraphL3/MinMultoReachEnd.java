@@ -1,52 +1,36 @@
 package GraphL3;
 
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.*;
 
 public class MinMultoReachEnd {
-    public static void main(String[] args) {
-        int start = 3, end = 30;
-        int[] arr = {2, 5, 7};
 
-        MinMultoReachEnd obj = new MinMultoReachEnd();
-        int ans = obj.minimumMultiplications(arr, start, end);
+    static int minimumMultiplications(int[] arr, int start, int end) {
+        if (start == end) return 0; // the fix
 
-        System.out.print(ans);
-        System.out.println();
-    }
-
-    int minimumMultiplications(int[] arr, int start, int end) {
-        Queue<Pair> q = new LinkedList<>();
-        q.add(new Pair(start, 0));
-        int[] dist = new int[100000];
-        for (int i = 0; i < 100000; i++) dist[i] = (int) (1e9);
-        dist[start] = 0;
         int mod = 100000;
-        int n = arr.length;
-        while (!q.isEmpty()) {
-            int node = q.peek().first;
-            int steps = q.peek().second;
-            q.remove();
+        int[] dist = new int[mod];
+        Arrays.fill(dist, -1); // -1 = not visited
 
-            for (int i = 0; i < n; i++) {
-                int num = (arr[i] * node) % mod;
-                if (steps + 1 < dist[num]) {
-                    dist[num] = steps + 1;
-                    if (num == end) return steps + 1;
-                    q.add(new Pair(num, steps + 1));
-                }
+        Queue<Integer> q = new ArrayDeque<>();
+        dist[start] = 0;
+        q.add(start);
+
+        while (!q.isEmpty()) {
+            int node = q.poll();
+            for (int x : arr) {
+                int next = (int) ((long) node * x % mod); // long avoids overflow
+                if (dist[next] != -1) continue;
+
+                dist[next] = dist[node] + 1;
+                if (next == end) return dist[next];
+                q.add(next);
             }
         }
         return -1;
     }
 
-    static class Pair {
-        int first, second;
-
-        Pair(int first, int second) {
-            this.first = first;
-            this.second = second;
-        }
+    public static void main(String[] args) {
+        int[] arr = {2, 5, 7};
+        System.out.println(minimumMultiplications(arr, 3, 30)); // 2
     }
 }
-

@@ -15,8 +15,8 @@ public class CycleUndirectedBFS {
 
         while (!q.isEmpty()) {
             Node curr = q.poll();
-            int node = curr.first;
-            int par = curr.second;
+            int node = curr.node;
+            int par = curr.par;
 
             for (int it : adj.get(node)) {
                 if (!vis[it]) {
@@ -70,12 +70,12 @@ public class CycleUndirectedBFS {
     }
 
     static class Node {
-        int first;
-        int second;
+        int node;
+        int par;
 
         Node(int first, int second) {
-            this.first = first;
-            this.second = second;
+            this.node = first;
+            this.par = second;
         }
     }
 }

@@ -19,10 +19,8 @@ class PathwithMaxEffort {
     }
 
     public int minimumEffort(int[][] heights) {
-
         int n = heights.length;
         int m = heights[0].length;
-
         int[][] dist = new int[n][m];
         for (int[] row : dist) {
             Arrays.fill(row, Integer.MAX_VALUE);
@@ -38,44 +36,33 @@ class PathwithMaxEffort {
         int[] dc = {0, 1, 0, -1};
 
         while (!pq.isEmpty()) {
-
             Cell curr = pq.poll();
-
             int row = curr.row;
             int col = curr.col;
             int effort = curr.effort;
-
             if (row == n - 1 && col == m - 1)
                 return effort;
-
             for (int i = 0; i < 4; i++) {
-
                 int newRow = row + dr[i];
                 int newCol = col + dc[i];
-
                 if (newRow >= 0 && newRow < n &&
                         newCol >= 0 && newCol < m) {
-
                     int newEffort = Math.max(
                             effort,
                             Math.abs(heights[row][col] - heights[newRow][newCol])
                     );
-
                     if (newEffort < dist[newRow][newCol]) {
-
                         dist[newRow][newCol] = newEffort;
                         pq.offer(new Cell(newRow, newCol, newEffort));
                     }
                 }
             }
         }
-
         return 0;
     }
 
     static class Cell {
         int row, col, effort;
-
         Cell(int row, int col, int effort) {
             this.row = row;
             this.col = col;

@@ -18,7 +18,8 @@ public class NoofDistinctIslands {
                 for (int c = -1; c <= 1; c++) {
                     int row = r + first;
                     int col = c + second;
-                    if (row >= 0 && row < grid.length && col >= 0 && col < grid[0].length && !visited[row][col] && grid[row][col] == '1') {
+                    if (row >= 0 && row < grid.length && col >= 0 && col < grid[0].length &&
+                            !visited[row][col] && grid[row][col] == '1') {
                         visited[row][col] = true;
                         q.add(new Pair(row, col));
                     }
