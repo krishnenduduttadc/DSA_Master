@@ -1,14 +1,14 @@
 package GraphL3;
 
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
+import java.util.*;
 
 class MakingaLargeIsland {
     List<Integer> rank = new ArrayList<>();
     List<Integer> parent = new ArrayList<>();
     List<Integer> size = new ArrayList<>();
+
+    static final int[][] DIRS = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
     public MakingaLargeIsland(int n) {
         for (int i = 0; i <= n; i++) {
@@ -55,57 +55,40 @@ class MakingaLargeIsland {
         }
     }
 
-    private boolean isValid(int newr, int newc, int n) {
-        return newr >= 0 && newr < n && newc >= 0 && newc < n;
-    }
-
-    public int MaxConnection(int grid[][]) {
+    public int maxConnection(int[][] grid) {
         int n = grid.length;
-        // step - 1
-        for (int row = 0; row < n; row++) {
-            for (int col = 0; col < n; col++) {
-                if (grid[row][col] == 0) continue;
-                int dr[] = {-1, 0, 1, 0};
-                int dc[] = {0, -1, 0, 1};
-                for (int ind = 0; ind < 4; ind++) {
-                    int newr = row + dr[ind];
-                    int newc = col + dc[ind];
-                    if (isValid(newr, newc, n) && grid[newr][newc] == 1) {
-                        int nodeNo = row * n + col;
-                        int adjNodeNo = newr * n + newc;
-                        unionBySize(nodeNo, adjNodeNo);
-                    }
-                }
+
+        // 1. join neighbouring 1s (cell id = r * n + c)
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                if (grid[r][c] == 0) continue;
+                if (r > 0 && grid[r - 1][c] == 1) unionBySize(r * n + c, (r - 1) * n + c);
+                if (c > 0 && grid[r][c - 1] == 1) unionBySize(r * n + c, r * n + c - 1);
             }
         }
-        // step 2
-        int mx = 0;
-        for (int row = 0; row < n; row++) {
-            for (int col = 0; col < n; col++) {
-                if (grid[row][col] == 1) continue;
-                int dr[] = {-1, 0, 1, 0};
-                int dc[] = {0, -1, 0, 1};
-                HashSet<Integer> components = new HashSet<>();
-                for (int ind = 0; ind < 4; ind++) {
-                    int newr = row + dr[ind];
-                    int newc = col + dc[ind];
-                    if (isValid(newr, newc, n)) {
-                        if (grid[newr][newc] == 1) {
-                            components.add(findUPar(newr * n + newc));
-                        }
+
+        // 2. try flipping each 0
+        int best = 0;
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                if (grid[r][c] == 1) continue;
+
+                Set<Integer> roots = new HashSet<>(); // avoids double counting
+                for (int[] d : DIRS) {
+                    int nr = r + d[0], nc = c + d[1];
+                    if (nr >= 0 && nr < n && nc >= 0 && nc < n && grid[nr][nc] == 1) {
+                        roots.add(findUPar(nr * n + nc));
                     }
                 }
-                int sizeTotal = 0;
-                for (Integer parents : components) {
-                    sizeTotal += size.get(parents);
-                }
-                mx = Math.max(mx, sizeTotal + 1);
+
+                int total = 1; // the flipped cell
+                for (int root : roots) total += size.get(root);
+                best = Math.max(best, total);
             }
         }
-        for (int cellNo = 0; cellNo < n * n; cellNo++) {
-            mx = Math.max(mx, size.get(findUPar(cellNo)));
-        }
-        return mx;
+
+        // no 0s means the whole grid is one island
+        return best == 0 ? n * n : best;
     }
 
     public static void main(String[] args) {
@@ -115,8 +98,7 @@ class MakingaLargeIsland {
                 {0, 0, 1, 1, 1, 0}, {0, 0, 1, 1, 1, 0}
         };
 
-        MakingaLargeIsland obj = new MakingaLargeIsland(grid.length * grid[0].length);
-        int ans = obj.MaxConnection(grid);
-        System.out.println("The largest group of connected 1s is of size: " + ans);
+        MakingaLargeIsland obj = new MakingaLargeIsland(grid.length * grid.length);
+        System.out.println(obj.maxConnection(grid)); // 20
     }
 }

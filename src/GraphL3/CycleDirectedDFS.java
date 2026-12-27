@@ -32,7 +32,6 @@ public class CycleDirectedDFS {
     private boolean dfsCheck(int s, ArrayList<ArrayList<Integer>> adj, int vis[], int pathVis[]) {
         vis[s] = 1;
         pathVis[s] = 1;
-
         for (int it : adj.get(s)) {
             if (vis[it] == 0) {
                 if (dfsCheck(it, adj, vis, pathVis))

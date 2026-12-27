@@ -1,80 +1,40 @@
 package GraphL3;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.*;
 
 public class CourseSchedule {
 
-    static int[] findOrder(int n, int m, ArrayList<ArrayList<Integer>> prerequisites) {
-        // Form a graph
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+    // {a, b} means take b before a
+    static int[] findOrder(int n, int[][] prerequisites) {
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+
+        int[] indegree = new int[n];
+        for (int[] p : prerequisites) {
+            adj.get(p[1]).add(p[0]);
+            indegree[p[0]]++;
+        }
+
+        // start with courses that need nothing
+        Queue<Integer> q = new ArrayDeque<>();
         for (int i = 0; i < n; i++) {
-            adj.add(new ArrayList<>());
+            if (indegree[i] == 0) q.add(i);
         }
 
-        for (int i = 0; i < m; i++) {
-            adj.get(prerequisites.get(i).get(1)).add(prerequisites.get(i).get(0));
-        }
-
-
-        int indegree[] = new int[n];
-        for (int i = 0; i < n; i++) {
-            for (int it : adj.get(i)) {
-                indegree[it]++;
-            }
-        }
-
-
-        Queue<Integer> q = new LinkedList<Integer>();
-        for (int i = 0; i < n; i++) {
-            if (indegree[i] == 0) {
-                q.add(i);
-            }
-        }
-
-
-        int topo[] = new int[n];
-        int ind = 0;
-        // o(v + e)
+        int[] order = new int[n];
+        int count = 0;
         while (!q.isEmpty()) {
-            int node = q.peek();
-            q.remove();
-            topo[ind++] = node;
+            int node = q.poll();
+            order[count++] = node;
             for (int it : adj.get(node)) {
-                indegree[it]--;
-                if (indegree[it] == 0) q.add(it);
+                if (--indegree[it] == 0) q.add(it);
             }
         }
-        if (ind == n) return topo;
-        int[] arr = {};
-        return arr;
+        return count == n ? order : new int[0]; // short count = cycle
     }
 
-
     public static void main(String[] args) {
-        int N = 4;
-        int M = 3;
-        ArrayList<ArrayList<Integer>> prerequisites = new ArrayList<>();
-        for (int i = 0; i < N; i++) {
-            prerequisites.add(i, new ArrayList<>());
-        }
-
-
-        prerequisites.get(0).add(0);
-        prerequisites.get(0).add(1);
-
-        prerequisites.get(1).add(1);
-        prerequisites.get(1).add(2);
-
-        prerequisites.get(2).add(2);
-        prerequisites.get(2).add(3);
-
-        int[] ans = CourseSchedule.findOrder(N, M, prerequisites);
-
-        for (int task : ans) {
-            System.out.print(task + " ");
-        }
-        System.out.println("");
+        int[][] prerequisites = {{0, 1}, {1, 2}, {2, 3}};
+        System.out.println(Arrays.toString(findOrder(4, prerequisites))); // [3, 2, 1, 0]
     }
 }

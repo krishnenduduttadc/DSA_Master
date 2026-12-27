@@ -3,48 +3,29 @@ package GraphL3;
 import java.util.*;
 
 public class TerminalNodes {
-    private Map<Integer, List<Integer>> al;
 
-    public TerminalNodes() {
-        al = new HashMap<>();
+    // Case 1: only the nodes that appear in edges {from, to}
+    static Set<Integer> terminalNodes(int[][] edges) {
+        Set<Integer> terminals = new TreeSet<>(); // sorted output
+        for (int[] e : edges) terminals.add(e[1]);    // all destinations
+        for (int[] e : edges) terminals.remove(e[0]); // drop those with outgoing edges
+        return terminals;
+    }
+
+    // Case 2: nodes are 0 to n-1, including isolated ones
+    static List<Integer> terminalNodes(int n, int[][] edges) {
+        boolean[] hasOutgoing = new boolean[n];
+        for (int[] e : edges) hasOutgoing[e[0]] = true;
+        List<Integer> result = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (!hasOutgoing[i]) result.add(i);
+        }
+        return result;
     }
 
     public static void main(String[] args) {
-        TerminalNodes graph = new TerminalNodes();
-
-        // Adding edges to the graph
-        graph.addEdge(1, 2);
-        graph.addEdge(2, 3);
-        graph.addEdge(3, 4);
-        graph.addEdge(4, 5);
-        graph.addEdge(6, 7);
-
-        graph.printTerminalNodes();
-    }
-
-    public void addEdge(int source, int destination) {
-        al.putIfAbsent(source, new ArrayList<>());
-        al.get(source).add(destination);
-    }
-
-    public void printTerminalNodes() {
-        Set<Integer> nodesWithOutgoingEdges = al.keySet();
-        Set<Integer> allNodes = new HashSet<>();
-
-        for (Map.Entry<Integer, List<Integer>> entry : al.entrySet()) {
-            allNodes.add(entry.getKey());
-            allNodes.addAll(entry.getValue());
-        }
-        List<Integer> terminalNodes = new ArrayList<>();
-        // Terminal nodes = allNodes - nodesWithOutgoingEdges
-        for (int node : allNodes) {
-            if (!nodesWithOutgoingEdges.contains(node)) {
-                terminalNodes.add(node);
-            }
-        }
-        System.out.println("Terminal Nodes:");
-        for (int node : terminalNodes) {
-            System.out.println(node);
-        }
+        int[][] edges = {{1, 2}, {2, 3}, {3, 4}, {4, 5}, {6, 7}};
+        System.out.println(terminalNodes(edges));    // [5, 7]
+        System.out.println(terminalNodes(8, edges)); // [0, 5, 7]
     }
 }

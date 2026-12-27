@@ -1,6 +1,27 @@
 package GraphL3;
 
+import java.util.*;
+
 public class FloodFill {
+
+    static int[][] floodFill(int[][] image, int sr, int sc, int color) {
+        if (image[sr][sc] != color) {
+            dfs(image, sr, sc, image[sr][sc], color);
+        }
+        return image;
+    }
+
+    static void dfs(int[][] image, int r, int c, int oldColor, int color) {
+        if (r < 0 || r >= image.length || c < 0 || c >= image[0].length
+                || image[r][c] != oldColor) return;
+
+        image[r][c] = color; // this also marks it visited
+        dfs(image, r - 1, c, oldColor, color);
+        dfs(image, r + 1, c, oldColor, color);
+        dfs(image, r, c - 1, oldColor, color);
+        dfs(image, r, c + 1, oldColor, color);
+    }
+
     public static void main(String[] args) {
         int[][] image = {
                 {1, 1, 1},
@@ -8,44 +29,11 @@ public class FloodFill {
                 {1, 0, 1}
         };
 
-        // sr = 1, sc = 1, newColor = 2
-        FloodFill obj = new FloodFill();
-        int[][] ans = obj.floodFill(image, 1, 1, 2);
-        for (int i = 0; i < ans.length; i++) {
-            for (int j = 0; j < ans[i].length; j++)
-                System.out.print(ans[i][j] + " ");
-            System.out.println();
+        for (int[] row : floodFill(image, 1, 1, 2)) {
+            System.out.println(Arrays.toString(row));
         }
-    }
-
-    private void dfs(int row, int col,
-                     int[][] ans,
-                     int[][] image,
-                     int newColor, int delRow[], int delCol[],
-                     int iniColor) {
-        // color with new color
-        ans[row][col] = newColor;
-        int n = image.length;
-        int m = image[0].length;
-        // there are exactly 4 neighbours
-        for (int i = 0; i < 4; i++) {
-            int nrow = row + delRow[i];
-            int ncol = col + delCol[i];
-            // check for valid coordinate
-            // then check for same initial color and unvisited pixel
-            if (nrow >= 0 && nrow < n && ncol >= 0 && ncol < m &&
-                    image[nrow][ncol] == iniColor && ans[nrow][ncol] != newColor) {
-                dfs(nrow, ncol, ans, image, newColor, delRow, delCol, iniColor);
-            }
-        }
-    }
-
-    public int[][] floodFill(int[][] image, int sr, int sc, int newColor) {
-        int iniColor = image[sr][sc];
-        int[][] ans = image;
-        int delRow[] = {-1, 0, +1, 0};
-        int delCol[] = {0, +1, 0, -1};
-        dfs(sr, sc, ans, image, newColor, delRow, delCol, iniColor);
-        return ans;
+        // [2, 2, 2]
+        // [2, 2, 0]
+        // [2, 0, 1]
     }
 }

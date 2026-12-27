@@ -39,7 +39,9 @@ public class DistanceOfNearestCell {
                 {0, 0, 1, 1}
         };
 
-        for (int[] row : nearest(grid)) System.out.println(Arrays.toString(row));
+        for (int[] row : nearest(grid)) {
+            System.out.println(Arrays.toString(row));
+        }
         // [1, 0, 0, 1]
         // [0, 0, 1, 1]
         // [1, 1, 0, 0]

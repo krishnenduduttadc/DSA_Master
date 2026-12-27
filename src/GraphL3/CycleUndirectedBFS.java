@@ -8,16 +8,13 @@ public class CycleUndirectedBFS {
 
     static boolean checkForCycle(ArrayList<ArrayList<Integer>> adj, int s,
                                  boolean[] vis) {
-
         Queue<Node> q = new LinkedList<>();
         q.add(new Node(s, -1));
         vis[s] = true;
-
         while (!q.isEmpty()) {
             Node curr = q.poll();
             int node = curr.node;
             int par = curr.par;
-
             for (int it : adj.get(node)) {
                 if (!vis[it]) {
                     vis[it] = true;
@@ -58,7 +55,6 @@ public class CycleUndirectedBFS {
 
     public boolean isCycle(int v, ArrayList<ArrayList<Integer>> adj) {
         boolean[] vis = new boolean[v];
-
         for (int i = 0; i < v; i++) {
             if (!vis[i]) {
                 if (checkForCycle(adj, i, vis)) {
