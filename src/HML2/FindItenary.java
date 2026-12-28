@@ -46,13 +46,3 @@ public class FindItenary {
 }
 
 
-/*
-
-
-4
-Chennai Banglore
-Bombay Delhi
-Goa Chennai
-Delhi Goa
-
- */

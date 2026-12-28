@@ -7,28 +7,27 @@ public class LongestWord {
     public static void main(String[] args) {
         String[] words1 = {"w", "wo", "wor", "worl", "world"};
         String[] words2 = {"a", "banana", "app", "appl", "ap", "apply", "apple"};
-
-        System.out.println("Longest word in words1: " + longestWord(words1));
-        System.out.println("Longest word in words2: " + longestWord(words2));
+        System.out.println(longestWord(words1));   // world
+        System.out.println(longestWord(words2));   // apple
     }
 
     public static String longestWord(String[] words) {
-        HashSet<String> wordSet = new HashSet<>(Arrays.asList(words));
-        String longestWord = "";
+        HashSet<String> set = new HashSet<>(Arrays.asList(words));
+        String best = "";
 
         for (String word : words) {
-            boolean isValid = true;
-            for (int i = 1; i < word.length(); i++) {
-                if (!wordSet.contains(word.substring(0, i))) {
-                    isValid = false;
-                    break;
-                }
-            }
-            // If the word is valid and it's longer than the current longest word
-            if (isValid && (word.length() > longestWord.length() || (word.length() == longestWord.length() && word.compareTo(longestWord) < 0))) {
-                longestWord = word;
-            }
+            boolean better = word.length() > best.length()
+                    || (word.length() == best.length() && word.compareTo(best) < 0);
+
+            if (better && hasAllPrefixes(word, set)) best = word;
         }
-        return longestWord;
+        return best;
+    }
+
+    private static boolean hasAllPrefixes(String word, HashSet<String> set) {
+        for (int i = 1; i < word.length(); i++) {
+            if (!set.contains(word.substring(0, i))) return false;
+        }
+        return true;
     }
 }

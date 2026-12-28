@@ -1,45 +1,29 @@
 package HML2;
 
-import java.util.HashMap;
+import java.util.HashSet;
 
 public class LineReflection {
     public static boolean isReflected(int[][] points) {
-        HashMap<Long, Long> map = new HashMap<>();
-        long xmin = Integer.MAX_VALUE;
-        long xmax = Integer.MIN_VALUE;
+        HashSet<String> set = new HashSet<>();
+        long min = Integer.MAX_VALUE;
+        long max = Integer.MIN_VALUE;
 
-        for (int[] point : points) {
-            long x = point[0];
-            long y = point[1];
-            xmin = Math.min(xmin, x);
-            xmax = Math.max(xmax, x);
-
-            long hash = x * 100000000L + y;
-            map.put(hash, 1L);
+        for (int[] p : points) {
+            min = Math.min(min, p[0]);
+            max = Math.max(max, p[0]);
+            set.add(p[0] + "," + p[1]);
         }
 
-        long mirr = xmin + xmax;
+        long sum = min + max;   // x + mirrored x
 
-        for (int[] point : points) {
-            long x = point[0];
-            long y = point[1];
-
-            long ximg = mirr - x;
-            long hash = ximg * 100000000L + y;
-            if (!map.containsKey(hash)) {
-                return false;
-            }
+        for (int[] p : points) {
+            if (!set.contains((sum - p[0]) + "," + p[1])) return false;
         }
         return true;
     }
 
     public static void main(String[] args) {
-        int[][] points = {
-                {1, 1},
-                {9, 1},
-                {8, 2},
-                {2, 2}
-        };
-        System.out.println(isReflected(points)); // true
+        int[][] points = {{1, 1}, {9, 1}, {8, 2}, {2, 2}};
+        System.out.println(isReflected(points));   // true
     }
 }

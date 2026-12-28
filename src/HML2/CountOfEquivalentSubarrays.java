@@ -5,52 +5,30 @@ import java.util.HashSet;
 
 public class CountOfEquivalentSubarrays {
     public static void main(String[] args) {
-        int[] arr={2,5,3,5,2,4,1,3,1,4};
-        HashSet<Integer> hs=new HashSet<>();
-        for (int i = 0; i <arr.length ; i++) {
-            hs.add(arr[i]);
+        int[] arr = {2, 5, 3, 5, 2, 4, 1, 3, 1, 4};
+        System.out.println(count(arr));
+    }
+
+    private static long count(int[] arr) {
+        HashSet<Integer> distinct = new HashSet<>();
+        for (int val : arr) distinct.add(val);
+        int k = distinct.size();
+
+        HashMap<Integer, Integer> window = new HashMap<>();
+        int left = 0;
+        long ans = 0;
+
+        for (int val : arr) {                       // expand to the right
+            window.merge(val, 1, Integer::sum);
+
+            while (window.size() == k) {            // shrink while still valid
+                if (window.merge(arr[left], -1, Integer::sum) == 0) {
+                    window.remove(arr[left]);
+                }
+                left++;
+            }
+            ans += left;   // starts 0..left-1 work for this end
         }
-
-        int k=hs.size();
-        HashMap<Integer,Integer> map=new HashMap<>();
-        int i=-1;
-        int j=-1;
-        int ans=0;
-        boolean f1=false;
-        boolean f2=false;
-        while(true) {
-            while (i < arr.length - 1) {
-                f1 = true;
-                i++;
-                map.put(arr[i], map.getOrDefault(arr[i], 0) + 1);
-                if (map.size() == k) {
-                    ans += arr.length - i;
-                    break;
-                }
-            }
-
-
-            while (j < i) {
-                f2 = true;
-                j++;
-                if (map.get(arr[j]) == 1) {
-                    map.remove(arr[j]);
-                } else {
-                    map.put(arr[j], map.get(arr[j]) - 1);
-                }
-
-                if (map.size() == k) {
-                    ans += arr.length - i;
-                } else {
-                    break;
-                }
-            }
-
-            if (f1 == false && f2 == false) {
-                break;
-            }
-        }
-        System.out.println(ans);
-
+        return ans;
     }
 }

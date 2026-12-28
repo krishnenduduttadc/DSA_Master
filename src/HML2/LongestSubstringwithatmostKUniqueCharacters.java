@@ -4,32 +4,25 @@ import java.util.HashMap;
 
 public class LongestSubstringwithatmostKUniqueCharacters {
     public static void main(String[] args) {
-        String str = "ddacbbaccdedacebb";
-        int k = 3;
-        System.out.println(longestSubstringAtMostK(str, k));
+        System.out.println(longestSubstringAtMostK("ddacbbaccdedacebb", 3));   // 7
     }
 
     static int longestSubstringAtMostK(String s, int k) {
         HashMap<Character, Integer> map = new HashMap<>();
-        int left = 0, ans = 0;
+        int left = 0, best = 0;
 
         for (int right = 0; right < s.length(); right++) {
             char ch = s.charAt(right);
             map.put(ch, map.getOrDefault(ch, 0) + 1);
 
-            while (map.size() > k) {
-                char leftChar = s.charAt(left);
-                map.put(leftChar, map.get(leftChar) - 1);
-                if (map.get(leftChar) == 0) {
-                    map.remove(leftChar);
-                }
-                left++;
+            while (map.size() > k) {                 // too many distinct
+                char old = s.charAt(left++);
+                map.put(old, map.getOrDefault(old, 0) - 1);
+                if (map.get(old) == 0) map.remove(old);
             }
 
-            ans = Math.max(ans, right - left + 1);
+            best = Math.max(best, right - left + 1);
         }
-        return ans;
+        return best;
     }
-
-
 }

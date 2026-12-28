@@ -4,51 +4,27 @@ import java.util.HashMap;
 
 public class LongestPalindrome {
     public static void main(String[] args) {
-        String s1 = "abccccdd";
-        String s2 = "banana";
-
-        System.out.println("Length of longest palindrome in \"" + s1 + "\": " + longestPalindrome(s1));
-        System.out.println("Length of longest palindrome in \"" + s2 + "\": " + longestPalindrome(s2));
+        System.out.println(longestPalindrome("abccccdd"));   // 7
+        System.out.println(longestPalindrome("banana"));     // 5
     }
 
     public static int longestPalindrome(String s) {
-        HashMap<Character, Integer> frequencyMap = new HashMap<>();
-
-        // Count frequency of each character
+        HashMap<Character, Integer> freq = new HashMap<>();
         for (char c : s.toCharArray()) {
-            frequencyMap.put(c, frequencyMap.getOrDefault(c, 0) + 1);
+            freq.put(c, freq.getOrDefault(c, 0) + 1);
         }
 
-        StringBuilder palindrome = new StringBuilder();
-        boolean hasOddFrequency = false;
-        char oddChar = 0;
+        StringBuilder half = new StringBuilder();
+        String middle = "";
 
-        // Build the palindrome by placing even-count characters symmetrically
-        for (char c : frequencyMap.keySet()) {
-            int frequency = frequencyMap.get(c);
-            if (frequency % 2 == 0) {
-                for (int i = 0; i < frequency / 2; i++) {
-                    palindrome.insert(0, c); // beginning
-                    palindrome.append(c);    // end
-                }
-            } else {
-                for (int i = 0; i < (frequency - 1) / 2; i++) {
-                    palindrome.insert(0, c);
-                    palindrome.append(c);
-                }
-                if (!hasOddFrequency) {
-                    hasOddFrequency = true;
-                    oddChar = c;
-                }
-            }
+        for (char c : freq.keySet()) {
+            int count = freq.getOrDefault(c, 0);
+            for (int i = 0; i < count / 2; i++) half.append(c);
+            if (count % 2 == 1) middle = String.valueOf(c);
         }
 
-        // Place oddChar in the middle
-        if (hasOddFrequency) {
-            palindrome.insert(palindrome.length() / 2, oddChar);
-        }
-
-        System.out.println("One of the longest palindromes: " + palindrome.toString());
+        String palindrome = half + middle + new StringBuilder(half).reverse();
+        System.out.println("One of the longest palindromes: " + palindrome);
         return palindrome.length();
     }
 }
