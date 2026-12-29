@@ -1,54 +1,48 @@
 package RecursionAndBacktrackingL2;
 
 public class KnightsCombination {
-    public static boolean IsKnightSafe(boolean[][] chess, int i, int j) {
-        // write your code here
-        if(i - 1 >= 0 && j - 2 >= 0 && chess[i - 1][j - 2]){
-            return false;
-        }
+    // moves that point to earlier cells in row-major order
+    static final int[][] MOVES = {{-1, -2}, {-2, -1}, {-2, 1}, {-1, 2}};
 
-        if(i - 2 >= 0 && j - 1 >= 0 && chess[i - 2][j - 1]){
-            return false;
+    static boolean isSafe(boolean[][] chess, int row, int col) {
+        for (int[] m : MOVES) {
+            int r = row + m[0];
+            int c = col + m[1];
+            if (r >= 0 && c >= 0 && c < chess.length && chess[r][c]) return false;
         }
-
-        if(i - 2 >= 0 && j + 1 < chess.length && chess[i - 2][j + 1]){
-            return false;
-        }
-
-        if(i - 1 >= 0 && j + 2 < chess.length && chess[i - 1][j + 2]){
-            return false;
-        }
-
         return true;
     }
 
-    public static void nknights(int kpsf, int tk, boolean[][] chess, int lcno) {
-        if (kpsf == tk) {
-            for (int row = 0; row < chess.length; row++) {
-                for (int col = 0; col < chess.length; col++) {
-                    System.out.print(chess[row][col] ? "k	" : "-	");
-                }
-                System.out.println();
-            }
-            System.out.println();
+    static void nknights(int placed, int total, boolean[][] chess, int start) {
+        if (placed == total) {
+            print(chess);
             return;
         }
 
-        for (int i = lcno + 1; i < chess.length * chess.length; i++) {
-            int row = i / chess.length;
-            int col = i % chess.length;
+        int n = chess.length;
+        for (int cell = start; cell < n * n; cell++) {
+            int row = cell / n;
+            int col = cell % n;
+            if (!isSafe(chess, row, col)) continue;
 
-            if (chess[row][col] == false && IsKnightSafe(chess, row, col)) {
-                chess[row][col] = true;
-                nknights(kpsf + 1, tk, chess, row * chess.length + col);
-                chess[row][col] = false;
-            }
+            chess[row][col] = true;                            // choose
+            nknights(placed + 1, total, chess, cell + 1);      // explore
+            chess[row][col] = false;                           // un-choose
         }
     }
 
-    public static void main(String[] args) throws Exception {
-        int n=4;
-        boolean[][] chess = new boolean[n][n];
-        nknights(0, n, chess, -1);
+    static void print(boolean[][] chess) {
+        for (boolean[] row : chess) {
+            for (boolean knight : row) {
+                System.out.print(knight ? "k\t" : "-\t");
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        int n = 4;
+        nknights(0, n, new boolean[n][n], 0);
     }
 }

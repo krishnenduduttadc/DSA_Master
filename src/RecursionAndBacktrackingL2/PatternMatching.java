@@ -4,57 +4,33 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PatternMatching {
-    static void match(String str, String pattern,
+    static void match(String str, String pattern, int i, int j,
                       Map<Character, String> map) {
 
-        // Base case
-        if (pattern.length() == 0) {
-            if (str.length() == 0) {
-                System.out.println(map);
+        if (j == pattern.length()) {
+            if (i == str.length()) System.out.println(map);
+            return;
+        }
+
+        char ch = pattern.charAt(j);
+        String mapped = map.getOrDefault(ch, "");
+
+        if (!mapped.isEmpty()) {                       // already mapped
+            if (str.startsWith(mapped, i)) {
+                match(str, pattern, i + mapped.length(), j + 1, map);
             }
             return;
         }
 
-        char ch = pattern.charAt(0);
-        String restPattern = pattern.substring(1);
-
-        // If character already mapped
-        if (map.containsKey(ch)) {
-
-            String mapped = map.get(ch);
-
-            // Check if string starts with mapped value
-            if (str.startsWith(mapped)) {
-                match(str.substring(mapped.length()), restPattern, map);
-            }
-
-        } else {
-            // Try all possible substrings
-            for (int i = 1; i <= str.length(); i++) {
-
-                String left = str.substring(0, i);
-                String right = str.substring(i);
-
-                map.put(ch, left);
-                match(right, restPattern, map);
-                map.remove(ch);  // backtrack
-            }
+        for (int end = i + 1; end <= str.length(); end++) {
+            map.put(ch, str.substring(i, end));        // choose
+            match(str, pattern, end, j + 1, map);      // explore
+            map.remove(ch);                            // un-choose
         }
     }
 
     public static void main(String[] args) {
-
-        // Hardcoded input
-        String str = "graphtreesgraph";
-        String pattern = "pep";
-
-        match(str, pattern, new HashMap<>());
+        match("graphtreesgraph", "pep", 0, 0, new HashMap<>());
+        // {p=graph, e=trees}
     }
 }
-
-/*
-
-
-graphtreesgraph
-pep
- */

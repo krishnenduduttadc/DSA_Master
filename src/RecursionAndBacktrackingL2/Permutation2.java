@@ -1,36 +1,27 @@
 package RecursionAndBacktrackingL2;
 
 public class Permutation2 {
-    public static void main(String[] args) throws Exception {
-
-        int nboxes = 3;
-        int ritems = 2;
-        int cb=1;
-        int ssf=0;
-        permutations(cb, nboxes, new int[ritems], ssf, ritems, "");
+    public static void main(String[] args) {
+        permutations(1, 3, new boolean[2], 0, "");
     }
-    public static void permutations(int cb, int nboxes, int[] items, int ssf, int ritems, String asf){
-        if(cb>nboxes){
-            if(ssf==ritems){
-                System.out.println(asf);
-            }
+
+    public static void permutations(int box, int nboxes, boolean[] used,
+                                    int placed, String asf) {
+        if (box > nboxes) {
+            if (placed == used.length) System.out.println(asf);
             return;
         }
 
-        for (int i = 0; i < ritems; i++) {
-            if(items[i]==0){
-                items[i]=1;
-                permutations(cb+1,nboxes,items,ssf+1,ritems,asf+(i+1));
-                items[i]=0;
-            }
+        // option 1: this box takes an unused item
+        for (int i = 0; i < used.length; i++) {
+            if (used[i]) continue;
+
+            used[i] = true;
+            permutations(box + 1, nboxes, used, placed + 1, asf + (i + 1));
+            used[i] = false;
         }
 
-        permutations(cb+1,nboxes,items,ssf,ritems,asf+0);
+        // option 2: this box stays empty
+        permutations(box + 1, nboxes, used, placed, asf + "0");
     }
 }
-
-
-/*
-5
-3
- */

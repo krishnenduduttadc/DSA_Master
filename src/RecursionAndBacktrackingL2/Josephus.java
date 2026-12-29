@@ -17,7 +17,4 @@ public class Josephus {
     }
 }
 
-/*
-4
-2
- */
+

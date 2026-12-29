@@ -4,30 +4,28 @@ import java.util.HashMap;
 
 public class PermutationString {
     public static void main(String[] args) {
-        String str="abc";
-        HashMap<Character,Integer> fmap=new HashMap<>();
-        for(char ch:str.toCharArray()){
-            if(fmap.containsKey(ch)){
-                fmap.put(ch,fmap.get(ch)+1);
-            }else{
-                fmap.put(ch,1);
-            }
+        String str = "abc";
+
+        HashMap<Character, Integer> freq = new HashMap<>();
+        for (char ch : str.toCharArray()) {
+            freq.put(ch, freq.getOrDefault(ch, 0) + 1);
         }
-        generate(1,str.length(),fmap,"");
+        generate(str.length(), freq, "");
     }
 
-    private static void generate(int cs, int ts, HashMap<Character, Integer> fmap, String asf) {
-        if(cs>ts){
+    private static void generate(int len, HashMap<Character, Integer> freq, String asf) {
+        if (asf.length() == len) {
             System.out.println(asf);
             return;
         }
 
-        for(char ch:fmap.keySet()){
-            if(fmap.get(ch)>0){
-                fmap.put(ch,fmap.get(ch)-1);
-                generate(cs+1,ts,fmap,asf+ch);
-                fmap.put(ch,fmap.get(ch)+1);
-            }
+        for (char ch : freq.keySet()) {
+            int f = freq.getOrDefault(ch, 0);
+            if (f == 0) continue;
+
+            freq.put(ch, f - 1);              // choose
+            generate(len, freq, asf + ch);    // explore
+            freq.put(ch, f);                  // un-choose
         }
     }
 }

@@ -3,38 +3,34 @@ package RecursionAndBacktrackingL2;
 import java.util.HashMap;
 
 public class PermutationWords1 {
-    public static void generateWords(int cs, int ts, HashMap<Character, Integer> fmap, String asf) {
-        // write your code here
-
-        if (cs > ts) {
-            System.out.println(asf);
+    public static void generateWords(int len, HashMap<Character, Integer> freq,
+                                     StringBuilder word) {
+        if (word.length() == len) {
+            System.out.println(word);
             return;
-
         }
-        for (char ch : fmap.keySet()) {
-            if (fmap.get(ch) > 0) {
-                fmap.put(ch, fmap.get(ch) - 1);
-                generateWords(cs + 1, ts, fmap, asf + ch);
-                fmap.put(ch, fmap.get(ch) + 1);
-            }
+
+        for (char ch : freq.keySet()) {
+            int f = freq.getOrDefault(ch, 0);
+            if (f == 0) continue;
+
+            freq.put(ch, f - 1);                     // choose
+            word.append(ch);
+            generateWords(len, freq, word);          // explore
+            word.deleteCharAt(word.length() - 1);    // un-choose
+            freq.put(ch, f);
         }
     }
 
-    public static void main(String[] args) throws Exception {
-        //BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+    public static void main(String[] args) {
         String str = "aabb";
 
-        HashMap<Character, Integer> fmap = new HashMap<>();
+        HashMap<Character, Integer> freq = new HashMap<>();
         for (char ch : str.toCharArray()) {
-            if (fmap.containsKey(ch)) {
-                fmap.put(ch, fmap.get(ch) + 1);
-            } else {
-                fmap.put(ch, 1);
-            }
+            freq.put(ch, freq.getOrDefault(ch, 0) + 1);
         }
 
-        generateWords(1, str.length(), fmap, "");
+        generateWords(str.length(), freq, new StringBuilder());
+        // aabb, abab, abba, baab, baba, bbaa
     }
 }
-
-

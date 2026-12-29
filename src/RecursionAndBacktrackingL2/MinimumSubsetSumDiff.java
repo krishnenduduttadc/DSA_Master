@@ -4,47 +4,44 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MinimumSubsetSumDiff {
+    static int minDiff;
+    static boolean[] bestPick;
 
-    static int minDiff = Integer.MAX_VALUE;
-    static List<Integer> bestSet1 = new ArrayList<>();
-    static List<Integer> bestSet2 = new ArrayList<>();
-
-    static void solve(int[] arr, int idx,
-                      List<Integer> set1, List<Integer> set2,
-                      int sum1, int sum2) {
-
-        if (idx == arr.length) {
-
-            if (Math.abs(sum1 - sum2) < minDiff) {
-                minDiff = Math.abs(sum1 - sum2);
-                bestSet1 = new ArrayList<>(set1);
-                bestSet2 = new ArrayList<>(set2);
+    static void solve(int[] arr, int idx, int count, int sum, int total, boolean[] pick) {
+        if (count == arr.length / 2) {                  // first set is full
+            int diff = Math.abs(total - 2 * sum);
+            if (diff < minDiff) {
+                minDiff = diff;
+                bestPick = pick.clone();
             }
-
             return;
         }
+        if (idx == arr.length) return;
 
-        if (set1.size() < (arr.length + 1) / 2) {
-            set1.add(arr[idx]);
-            solve(arr, idx + 1, set1, set2, sum1 + arr[idx], sum2);
-            set1.remove(set1.size() - 1);
-        }
+        pick[idx] = true;                               // take
+        solve(arr, idx + 1, count + 1, sum + arr[idx], total, pick);
 
-        if (set2.size() < (arr.length + 1) / 2) {
-            set2.add(arr[idx]);
-            solve(arr, idx + 1, set1, set2, sum1, sum2 + arr[idx]);
-            set2.remove(set2.size() - 1);
-        }
+        pick[idx] = false;                              // skip
+        solve(arr, idx + 1, count, sum, total, pick);
     }
 
     public static void main(String[] args) {
-
         int[] arr = {1, 5, 2, 4};
 
-        solve(arr, 0, new ArrayList<>(), new ArrayList<>(), 0, 0);
+        int total = 0;
+        for (int val : arr) total += val;
 
-        System.out.println(minDiff);
-        System.out.println(bestSet1);
-        System.out.println(bestSet2);
+        minDiff = Integer.MAX_VALUE;                    // reset before solving
+        solve(arr, 0, 0, 0, total, new boolean[arr.length]);
+
+        List<Integer> set1 = new ArrayList<>();
+        List<Integer> set2 = new ArrayList<>();
+        for (int i = 0; i < arr.length; i++) {
+            (bestPick[i] ? set1 : set2).add(arr[i]);
+        }
+
+        System.out.println(minDiff);   // 0
+        System.out.println(set1);      // [1, 5]
+        System.out.println(set2);      // [2, 4]
     }
 }

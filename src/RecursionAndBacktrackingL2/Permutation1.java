@@ -1,35 +1,22 @@
 package RecursionAndBacktrackingL2;
 
 public class Permutation1 {
-    public static void permutations(int[] boxes, int ci, int ti){
-        // write your code here
-
-        if(ci>ti){
-            for(int i=0;i<boxes.length;i++){
-                System.out.print(boxes[i]);
-            }
+    public static void permutations(int[] boxes, int item, int totalItems) {
+        if (item > totalItems) {
+            for (int box : boxes) System.out.print(box);
             System.out.println();
             return;
         }
 
-        for(int i=0;i<boxes.length;i++){
-            if(boxes[i]==0){
-                boxes[i]=ci;
-                permutations(boxes,ci+1,ti);
-                boxes[i]=0;
-            }
-
+        for (int i = 0; i < boxes.length; i++) {
+            if (boxes[i] != 0) continue;       // box is taken
+            boxes[i] = item;                   // choose
+            permutations(boxes, item + 1, totalItems);
+            boxes[i] = 0;                      // un-choose
         }
     }
 
-    public static void main(String[] args) throws Exception {
-        int nboxes = 5;
-        int ritems = 3;
-        permutations(new int[nboxes], 1, ritems);
+    public static void main(String[] args) {
+        permutations(new int[5], 1, 3);
     }
 }
-
-/*
-5
-3
- */

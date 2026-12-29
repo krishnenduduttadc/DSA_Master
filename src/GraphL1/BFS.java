@@ -1,52 +1,38 @@
 package GraphL1;
-
-import java.util.ArrayDeque;
-import java.util.ArrayList;
+import java.util.*;
 
 public class BFS {
+    static void bfs(List<List<Integer>> adj, int start) {
+        Queue<Integer> q = new ArrayDeque<>();
+        boolean[] visited = new boolean[adj.size()];
 
-    static void addEdge(ArrayList<ArrayList<Integer>> adj, int u, int v) {
-        adj.get(u).add(v);
-        adj.get(v).add(u);
-    }
+        q.add(start);
+        visited[start] = true;
 
-    public static void main(String[] args) {
-        int V = 7;
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<ArrayList<Integer>>();
-        for (int i = 0; i < V; i++) {
-            adj.add(new ArrayList<Integer>());
-        }
+        while (!q.isEmpty()) {
+            int node = q.poll();
+            System.out.print(node + " ");
 
-        addEdge(adj, 0, 1);
-        addEdge(adj, 0, 2);
-        addEdge(adj, 2, 3);
-        addEdge(adj, 1, 3);
-        addEdge(adj, 1, 4);
-        addEdge(adj, 3, 4);
-
-        System.out.println("Following is Breadth First Traversal: ");
-        bfs(adj, V, 0);
-
-    }
-
-    private static void bfs(ArrayList<ArrayList<Integer>> adj, int v, int s) {
-        ArrayDeque<Integer> q=new ArrayDeque<>();
-        boolean[] visited = new boolean[v];
-        q.add(s);
-
-        while(q.size()>0){
-            int rem=q.removeFirst();
-            if(visited[rem]==true){
-                continue;
-            }
-            visited[rem]=true;
-            System.out.print(rem+" ");
-            for(int nbr:adj.get(rem)){
-                if(visited[nbr]==false){
-                    q.add(nbr);
+            for (int next : adj.get(node)) {
+                if (!visited[next]) {
+                    visited[next] = true;
+                    q.add(next);
                 }
             }
         }
+    }
 
+    public static void main(String[] args) {
+        int n = 7;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+
+        int[][] edges = {{0,1}, {0,2}, {2,3}, {1,3}, {1,4}, {3,4}};
+        for (int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+
+        bfs(adj, 0); // 0 1 2 3 4
     }
 }

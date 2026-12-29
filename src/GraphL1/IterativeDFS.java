@@ -1,74 +1,48 @@
 package GraphL1;
 
-import java.util.ArrayList;
-import java.util.Stack;
+import java.util.*;
 
 public class IterativeDFS {
+    static void dfs(List<List<Integer>> adj, int src) {
+        boolean[] visited = new boolean[adj.size()];
+        int[] parent = new int[adj.size()];
+        parent[src] = -1;
 
-    static class Edge {
-        int src;
-        int nbr;
+        Deque<Integer> stack = new ArrayDeque<>();
+        stack.push(src);
 
-        Edge(int src, int nbr) {
-            this.src = src;
-            this.nbr = nbr;
-        }
-    }
+        while (!stack.isEmpty()) {
+            int node = stack.pop();
+            if (visited[node]) continue;
+            visited[node] = true;
+            System.out.println(node + " " + path(parent, node));
 
-    public static class Pair {
-        int v;
-        String psf;
-
-        Pair(int v, String psf){
-            this.v = v;
-            this.psf = psf;
-        }
-    }
-
-    public static void addEdge(ArrayList<Edge>[] graph, int src, int nbr) {
-        graph[src].add(new Edge(src, nbr));
-        graph[nbr].add(new Edge(nbr, src));
-    }
-    public static void main(String[] args) throws Exception {
-        // Statically define the graph
-        int vtces = 6; // Number of vertices
-        int edges = 7; // Number of edges
-
-        // Create the graph
-        ArrayList<Edge>[] graph = new ArrayList[vtces];
-        for (int i = 0; i < vtces; i++) {
-            graph[i] = new ArrayList<>();
-        }
-
-        // Add edges statically
-        addEdge(graph, 0, 1);
-        addEdge(graph, 0, 3);
-        addEdge(graph, 1, 2);
-        addEdge(graph, 2, 3);
-        addEdge(graph, 3, 4);
-        addEdge(graph, 4, 5);
-        addEdge(graph, 2, 4);
-
-        int src = 0; // Source vertex
-
-        // write your code here
-
-        boolean[] visited = new boolean[vtces];
-        Stack<Pair> st = new Stack<>();
-        st.push(new Pair(src, src + ""));
-
-        while(st.size() > 0){
-            Pair rem = st.pop();
-            if(visited[rem.v] == true){
-                continue;
-            }
-            visited[rem.v] = true;
-            System.out.println(rem.v + "@" + rem.psf);
-            for(Edge e: graph[rem.v]){
-                if(visited[e.nbr] == false){
-                    st.push(new Pair(e.nbr, rem.psf + e.nbr));
+            for (int next : adj.get(node)) {
+                if (!visited[next]) {
+                    parent[next] = node; // latest push wins
+                    stack.push(next);
                 }
             }
         }
+    }
+
+    static List<Integer> path(int[] parent, int node) {
+        LinkedList<Integer> result = new LinkedList<>();
+        for (; node != -1; node = parent[node]) result.addFirst(node);
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int n = 6;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+
+        int[][] edges = {{0,1}, {0,3}, {1,2}, {2,3}, {3,4}, {4,5}, {2,4}};
+        for (int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+
+        dfs(adj, 0); // visits 0 3 4 2 1 5
     }
 }

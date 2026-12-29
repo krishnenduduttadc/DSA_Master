@@ -1,67 +1,46 @@
 package RecursionAndBacktrackingL2;
 
 public class NqueensCombinations2dAs1dQueenChooses {
-    public static boolean IsQueenSafe(boolean[][] chess, int row, int col) {
-        // write your code here
-        for(int i=row,j=col;i>=0;i--){
-            if(chess[i][j]==true){
-                return false;
+    // left, up-left, up, up-right: directions that reach earlier cells
+    static final int[][] DIRS = {{0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
+
+    static boolean isSafe(boolean[][] chess, int row, int col) {
+        for (int[] d : DIRS) {
+            int r = row + d[0];
+            int c = col + d[1];
+
+            while (r >= 0 && c >= 0 && c < chess.length) {
+                if (chess[r][c]) return false;
+                r += d[0];
+                c += d[1];
             }
         }
-
-        for(int i=row,j=col;j>=0;j--){
-            if(chess[i][j]==true){
-                return false;
-            }
-        }
-
-        for(int i=row,j=col;i>=0 && j>=0;i--,j--){
-            if(chess[i][j]==true){
-                return false;
-            }
-        }
-
-        for(int i=row,j=col;i>=0 && j<chess.length;i--,j++){
-            if(chess[i][j]==true){
-                return false;
-            }
-        }
-
         return true;
     }
 
-    public static void nqueens(int qpsf, int tq, boolean[][] chess, int lcno) {
-        if (qpsf == tq) {
-            for (int row = 0; row < chess.length; row++) {
-                for (int col = 0; col < chess.length; col++) {
-                    System.out.print(chess[row][col] ? "q\t" : "-\t");
-                }
+    static void nqueens(int placed, int total, boolean[][] chess, int start) {
+        if (placed == total) {
+            for (boolean[] row : chess) {
+                for (boolean queen : row) System.out.print(queen ? "q\t" : "-\t");
                 System.out.println();
             }
             System.out.println();
             return;
         }
 
-        for (int i = lcno + 1; i < chess.length * chess.length; i++) {
-            int row = i / chess.length;
-            int col = i % chess.length;
+        int n = chess.length;
+        for (int cell = start; cell < n * n; cell++) {
+            int row = cell / n, col = cell % n;
+            if (!isSafe(chess, row, col)) continue;
 
-            if (chess[row][col] == false && IsQueenSafe(chess, row, col)) {
-                chess[row][col] = true;
-                nqueens(qpsf + 1, tq, chess, row * chess.length + col);
-                chess[row][col] = false;
-            }
+            chess[row][col] = true;                           // choose
+            nqueens(placed + 1, total, chess, cell + 1);      // explore
+            chess[row][col] = false;                          // un-choose
         }
     }
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
         int n = 4;
-        boolean[][] chess = new boolean[n][n];
-
-        nqueens(0, n, chess, -1);
+        nqueens(0, n, new boolean[n][n], 0);
     }
 }
-
-/*
-4
- */

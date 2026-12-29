@@ -1,50 +1,26 @@
 package RecursionAndBacktrackingL2;
 
 public class NQueen {
-    public static void main(String[] args) throws Exception {
-        //Scanner scn = new Scanner(System.in);
+    public static void main(String[] args) {
         int n = 4;
-        boolean[][] board = new boolean[n][n];
-        //write your code here
-        boolean[] cols=new boolean[n];
-        boolean[] ndiag=new boolean[2*n-1];
-        boolean[] rdiag=new boolean[2*n-1];
-        solve(board,0,cols,ndiag,rdiag,"");
-
+        solve(0, n, new boolean[n], new boolean[2 * n - 1], new boolean[2 * n - 1], "");
     }
 
-    static void solve(boolean[][] board,int row,boolean[] cols,boolean[] ndiag,
-                      boolean[] rdiag,String asf){
-
-        if(row==board.length){
-            System.out.println(asf+".");
+    static void solve(int row, int n, boolean[] cols, boolean[] diag,
+                      boolean[] antiDiag, String asf) {
+        if (row == n) {
+            System.out.println(asf + ".");
             return;
         }
 
-        for(int col=0;col<board[0].length;col++){
-            if(cols[col]==false &&
-                    ndiag[row+col]==false &&
-                    rdiag[row-col+board.length-1]==false){
+        for (int col = 0; col < n; col++) {
+            int d = row - col + n - 1;    // same along top-left to bottom-right
+            int a = row + col;            // same along top-right to bottom-left
+            if (cols[col] || diag[d] || antiDiag[a]) continue;
 
-                board[row][col]=true;
-
-                cols[col]=true;
-                ndiag[row+col]=true;
-                rdiag[row-col+board.length-1]=true;
-
-                solve(board,row+1,cols,ndiag,rdiag,asf+row+"-"+col+", ");
-                board[row][col]=false;
-
-                cols[col]=false;
-                ndiag[row+col]=false;
-                rdiag[row-col+board.length-1]=false;
-            }
+            cols[col] = diag[d] = antiDiag[a] = true;       // choose
+            solve(row + 1, n, cols, diag, antiDiag, asf + row + "-" + col + ", ");
+            cols[col] = diag[d] = antiDiag[a] = false;      // un-choose
         }
-
     }
 }
-
-/*
-
-4
- */

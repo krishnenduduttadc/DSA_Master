@@ -1,36 +1,23 @@
 package HML2;
 
 public class MaximumConsecutiveOnes2 {
-    public static int solution(int[] arr, int k){
-        // write your code here
-        int ans=0;
-        int j=-1;
-        int count=0;
-        for(int i=0;i<arr.length;i++){
-            if(arr[i]==0){
-                count++;
+    public static int solution(int[] arr, int k) {
+        int left = 0, zeros = 0, best = 0;
+
+        for (int right = 0; right < arr.length; right++) {
+            if (arr[right] == 0) zeros++;
+
+            while (zeros > k) {                     // too many flips needed
+                if (arr[left++] == 0) zeros--;
             }
 
-            while(count>k){
-                j++;
-                if(arr[j]==0){
-                    count--;
-                }
-            }
-            int len=i-j;
-            if(len>ans){
-                ans=len;
-            }
+            best = Math.max(best, right - left + 1);
         }
-
-        return ans;
+        return best;
     }
 
     public static void main(String[] args) {
         int[] arr = {1, 1, 0, 0, 1, 1};
-        int k = 1;
-        System.out.println(solution(arr,k));
+        System.out.println(solution(arr, 1));   // 3
     }
 }
-
-

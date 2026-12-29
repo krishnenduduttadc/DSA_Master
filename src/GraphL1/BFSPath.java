@@ -1,63 +1,50 @@
 package GraphL1;
-
-import java.util.ArrayDeque;
-import java.util.ArrayList;
+import java.util.*;
 
 public class BFSPath {
-    static class Edge {
-        int src;
-        int nbr;
+    static void bfs(List<List<Integer>> adj, int src) {
+        int[] parent = new int[adj.size()];
+        Arrays.fill(parent, -1); // -1 = not visited
+        parent[src] = src;       // source is its own parent
 
-        Edge(int src, int nbr) {
-            this.src = src;
-            this.nbr = nbr;
-        }
-    }
+        Queue<Integer> q = new ArrayDeque<>();
+        q.add(src);
 
-    static class Pair{
-        int v;
-        String psf;
+        while (!q.isEmpty()) {
+            int node = q.poll();
+            System.out.println(node + " " + path(parent, node));
 
-        Pair(int v, String psf) {
-            this.v = v;
-            this.psf = psf;
-        }
-    }
-    static void addEdge(ArrayList<Edge>[] graph, int v1, int v2) {
-        graph[v1].add(new Edge(v1, v2));
-        graph[v2].add(new Edge(v2, v1));
-    }
-
-    public static void main(String[] args) throws Exception {
-        int vtces = 7;
-        ArrayList<Edge>[] graph = new ArrayList[vtces];
-        for (int i = 0; i < vtces; i++) {
-            graph[i] = new ArrayList<>();
-        }
-        int edges = 8;
-        addEdge(graph, 0, 1);
-        addEdge(graph, 1, 2);
-        addEdge(graph, 2, 3);
-        addEdge(graph, 0, 3);
-        addEdge(graph, 3, 4);
-        addEdge(graph, 4, 5);
-        addEdge(graph, 5, 6);
-        addEdge(graph, 4, 6);
-        int src=0;
-
-        ArrayDeque<Pair> q=new ArrayDeque<>();
-        boolean[] visited = new boolean[vtces];
-        q.add(new Pair(src,src+""));
-        while(!q.isEmpty()){
-            Pair rem=q.removeFirst();
-            if(visited[rem.v]==true){
-                continue;
-            }
-            visited[rem.v]=true;
-            System.out.println(rem.v+" "+rem.psf);
-            for(Edge e:graph[rem.v]){
-                q.add(new Pair(e.nbr,rem.psf+e.nbr));
+            for (int next : adj.get(node)) {
+                if (parent[next] == -1) {
+                    parent[next] = node;
+                    q.add(next);
+                }
             }
         }
     }
+
+    static List<Integer> path(int[] parent, int node) {
+        List<Integer> result = new ArrayList<>();
+        while (parent[node] != node) {
+            result.add(node);
+            node = parent[node];
+        }
+        result.add(node); // source
+        Collections.reverse(result);
+        return result;
     }
+
+    public static void main(String[] args) {
+        int n = 7;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+
+        int[][] edges = {{0,1}, {1,2}, {2,3}, {0,3}, {3,4}, {4,5}, {5,6}, {4,6}};
+        for (int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+
+        bfs(adj, 0);
+    }
+}

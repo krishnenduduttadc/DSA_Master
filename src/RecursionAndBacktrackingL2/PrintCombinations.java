@@ -2,20 +2,20 @@ package RecursionAndBacktrackingL2;
 
 public class PrintCombinations {
     public static void main(String[] args) {
-        int nboxes=4;
-        int ritems=2;
-        combination(1,nboxes,0,ritems,"");
+        combination(1, 4, 2, "");
     }
 
-    private static void combination(int cb,int tb,int ssf,int ts,String asf) {
-        if(cb>tb){
-            if(ssf==ts){
-                System.out.println(asf);
-            }
+    private static void combination(int box, int totalBoxes, int left, String asf) {
+        if (left > totalBoxes - box + 1) return;   // not enough boxes left
+
+        if (box > totalBoxes) {
+            System.out.println(asf);
             return;
         }
 
-        combination(cb+1,tb,ssf+1,ts,asf+"i");
-        combination(cb+1,tb,ssf,ts,asf+"-");
+        if (left > 0) {
+            combination(box + 1, totalBoxes, left - 1, asf + "i");   // place item
+        }
+        combination(box + 1, totalBoxes, left, asf + "-");           // leave empty
     }
 }
