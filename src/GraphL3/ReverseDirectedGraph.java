@@ -1,41 +1,27 @@
 package GraphL3;
 
-import java.util.ArrayList;
+import java.util.*;
 
 public class ReverseDirectedGraph {
-
-    public static void main(String[] args) {
-        int V = 5;
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
-        for (int i = 0; i <= V; i++) {
-            adj.add(new ArrayList<>());
-        }
-
-        adj.get(1).add(3);
-        adj.get(1).add(2);
-        adj.get(3).add(4);
-        adj.get(4).add(5);
-
-        ArrayList<ArrayList<Integer>> reversedAdj = reverseDirectedGraph(adj, V);
-        System.out.println(reversedAdj);
-
-        for (int i = 1; i <= V; i++) {
-            for (int j : reversedAdj.get(i)) {
-                System.out.println(i + " -> " + j);
-            }
-        }
+    static List<List<Integer>> newGraph(int size) {
+        List<List<Integer>> g = new ArrayList<>();
+        for (int i = 0; i < size; i++) g.add(new ArrayList<>());
+        return g;
     }
 
-    public static ArrayList<ArrayList<Integer>> reverseDirectedGraph(ArrayList<ArrayList<Integer>> adj, int v) {
-        ArrayList<ArrayList<Integer>> reversedAdj = new ArrayList<>();
-        for (int i = 0; i <= v; i++) {
-            reversedAdj.add(new ArrayList<>());
+    static List<List<Integer>> reverse(List<List<Integer>> adj) {
+        List<List<Integer>> rev = newGraph(adj.size());
+        for (int u = 0; u < adj.size(); u++) {
+            for (int v : adj.get(u)) rev.get(v).add(u);
         }
-        for (int i = 0; i <= v; i++) {
-            for (int j : adj.get(i)) {
-                reversedAdj.get(j).add(i);
-            }
-        }
-        return reversedAdj;
+        return rev;
+    }
+
+    public static void main(String[] args) {
+        List<List<Integer>> adj = newGraph(6); // nodes 1..5, index 0 unused
+        int[][] edges = {{1,3}, {1,2}, {3,4}, {4,5}};
+        for (int[] e : edges) adj.get(e[0]).add(e[1]);
+
+        System.out.println(reverse(adj)); // [[], [], [1], [1], [3], [4]]
     }
 }
