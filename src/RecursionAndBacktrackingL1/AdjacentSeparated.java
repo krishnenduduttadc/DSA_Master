@@ -16,9 +16,7 @@ public class AdjacentSeparated {
         System.out.println("" + p);
     }
 
-//    public static String allStar(String str) {
-//        return allStar(str);
-//    }
+
     
     public static String allStar(String str) {
         if(str.length()==1 || str.length()==0){

@@ -5,26 +5,34 @@ import java.util.Arrays;
 import java.util.List;
 
 public class SubsetsDuplicate {
-    public static void main(String[] args) {
-        int[] nums = {1, 2, 2, 3};
-        List<List<Integer>> res = subsetsWithDup(nums);
-        System.out.println(res);
+
+    public static List<List<Integer>> subsetsWithDup(int[] nums) {
+        // sorting puts equal values next to each other
+        Arrays.sort(nums);
+
+        List<List<Integer>> result = new ArrayList<>();
+        backtrack(nums, 0, new ArrayList<>(), result);
+        return result;
     }
 
-    public static void dfs(int[] nums, List<List<Integer>> list, List<Integer> sub, int start) {
-        list.add(new ArrayList<>(sub));
+    private static void backtrack(int[] nums, int start, List<Integer> subset,
+                                  List<List<Integer>> result) {
+        result.add(new ArrayList<>(subset));
+
         for (int i = start; i < nums.length; i++) {
-            if (i > start && nums[i] == nums[i - 1]) continue;
-            sub.add(nums[i]);
-            dfs(nums, list, sub, i + 1);
-            sub.remove(sub.size() - 1);
+            // skip a value already tried at this depth
+            if (i > start && nums[i] == nums[i - 1]) {
+                continue;
+            }
+
+            subset.add(nums[i]);
+            backtrack(nums, i + 1, subset, result);
+            subset.remove(subset.size() - 1);
         }
     }
 
-    public static List<List<Integer>> subsetsWithDup(int[] nums) {
-        Arrays.sort(nums);
-        List<List<Integer>> list = new ArrayList<>();
-        dfs(nums, list, new ArrayList<>(), 0);
-        return list;
+    public static void main(String[] args) {
+        int[] nums = {1, 2, 2, 3};
+        System.out.println(subsetsWithDup(nums));
     }
 }
