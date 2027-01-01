@@ -1,72 +1,71 @@
 package DPL2;
 
+
+
 import java.util.HashMap;
+import java.util.Map;
 
 public class CountDistinctPalindromicSubsequences {
-    public static int solution(String str) {
-        int[][] dp = new int[str.length()][str.length()];
-        int[] prev = new int[str.length()];
-        HashMap<Character, Integer> map = new HashMap<>();
-        for(int i = 0; i < str.length(); i++){
-            char ch = str.charAt(i);
+    private static final int MOD = 1_000_000_007;
 
-            if(map.containsKey(ch) == false){
-                prev[i] = -1;
-            } else {
-                prev[i] = map.get(ch);
-            }
-
-            map.put(ch, i);
+    public static int solution(String s) {
+        int n = s.length();
+        if (n == 0) {
+            return 0;
         }
 
-        int[] next = new int[str.length()];
-        map.clear();
+        // next[i] / prev[i]: nearest same character to the right / left
+        int[] next = new int[n];
+        int[] prev = new int[n];
+        Map<Character, Integer> lastSeen = new HashMap<>();
 
-        for(int i = str.length() - 1; i >= 0; i--){
-            char ch = str.charAt(i);
-
-            if(map.containsKey(ch) == false){
-                next[i] = -1;
-            } else {
-                next[i] = map.get(ch);
-            }
-
-            map.put(ch, i);
+        for (int i = 0; i < n; i++) {
+            prev[i] = lastSeen.getOrDefault(s.charAt(i), -1);
+            lastSeen.put(s.charAt(i), i);
         }
 
-        for(int g = 0; g < str.length(); g++){
-            for(int i = 0,  j = g; j < str.length(); i++, j++){
-                if(g == 0){
-                    dp[i][j] = 1;
-                } else if(g == 1){
-                    dp[i][j] = 2;
+        lastSeen.clear();
+        for (int i = n - 1; i >= 0; i--) {
+            next[i] = lastSeen.getOrDefault(s.charAt(i), -1);
+            lastSeen.put(s.charAt(i), i);
+        }
+
+        // dp[i][j]: distinct non-empty palindromic subsequences in s[i..j]
+        long[][] dp = new long[n][n];
+
+        for (int i = n - 1; i >= 0; i--) {
+            dp[i][i] = 1;
+
+            for (int j = i + 1; j < n; j++) {
+                if (s.charAt(i) != s.charAt(j)) {
+                    // inclusion-exclusion
+                    dp[i][j] = dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1];
                 } else {
-                    char sc = str.charAt(i);
-                    char ec = str.charAt(j);
+                    int low = next[i];
+                    int high = prev[j];
+                    long inner = dp[i + 1][j - 1];
 
-                    if(sc != ec){
-                        dp[i][j] = dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1];
+                    if (low > high) {
+                        // no same char inside: add "c" and "cc"
+                        dp[i][j] = 2 * inner + 2;
+                    } else if (low == high) {
+                        // one same char inside: "c" already counted, add "cc"
+                        dp[i][j] = 2 * inner + 1;
                     } else {
-                        int n = next[i];
-                        int p = prev[j];
-
-                        if(n > p){
-                            dp[i][j] = 2 * dp[i + 1][j - 1] + 2;
-                        } else if(n == p){
-                            dp[i][j] = 2 * dp[i + 1][j - 1] + 1;
-                        } else {
-                            dp[i][j] = 2 * dp[i + 1][j - 1] - dp[n + 1][p - 1];
-                        }
+                        // two or more: remove duplicates
+                        dp[i][j] = 2 * inner - dp[low + 1][high - 1];
                     }
                 }
+
+                // keep the value in [0, MOD)
+                dp[i][j] = (dp[i][j] % MOD + MOD) % MOD;
             }
         }
 
-        return dp[0][str.length() - 1];
+        return (int) dp[0][n - 1];
     }
-    public static void main(String[] args) {
 
-        String str = "ababda";
-        System.out.println(solution(str));
+    public static void main(String[] args) {
+        System.out.println(solution("ababda"));
     }
 }

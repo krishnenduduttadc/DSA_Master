@@ -8,21 +8,16 @@ public class LIS {
         int omax = 0;
 
         for (int i = 0; i < dp.length; i++) {
-            int max = 0;
+            dp[i] = 1;
             for (int j = 0; j < i; j++) {
-                if (arr[i] > arr[j]) {
-                    if (dp[j] > max) {
-                        max = dp[j];
-                    }
+                if (arr[j] < arr[i]) {
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
                 }
             }
-            dp[i] = max + 1;
-
-            if (dp[i] > omax) {
-                omax = dp[i];
-            }
+            omax = Math.max(omax, dp[i]);
         }
         System.out.print(omax + " ");
+        System.out.println();
 
         for (int i = 0; i < n; i++) {
             System.out.print(dp[i] + " ");

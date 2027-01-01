@@ -1,52 +1,38 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package DPL2;
-
 
 public class MaximumSumSubarrayWithAtLeastSizeK {
 
-    public static void main(String[] args) {
-        int arr[] = {5, 6, 7, 4, 3, 6, 4};
-        int k = 4;
-        System.out.println(sol(arr, k));
-    }
+    public static int maxSum(int[] arr, int k) {
+        int n = arr.length;
 
-    private static int sol(int[] arr, int k) {
-        int ans = 0;
-        int csum = arr[0];
-        int[] maxsum = new int[arr.length];
-
-        for (int i = 1; i < arr.length; i++) {
-            if (csum > 0) {
-                csum += arr[i];
-            } else {
-                csum = arr[i];
-            }
-            maxsum[i] = csum;
+        // maxEnd[i]: best sum of a subarray ending at index i (Kadane)
+        int[] maxEnd = new int[n];
+        maxEnd[0] = arr[0];
+        for (int i = 1; i < n; i++) {
+            maxEnd[i] = Math.max(arr[i], maxEnd[i - 1] + arr[i]);
         }
 
-        int exactK = 0;
+        int window = 0;
         for (int i = 0; i < k; i++) {
-            exactK += arr[i];
+            window += arr[i];
         }
-        if (exactK > ans) {
-            ans = exactK;
+        int best = window;
+
+        for (int i = k; i < n; i++) {
+            window += arr[i] - arr[i - k];
+
+            // exactly k elements
+            best = Math.max(best, window);
+
+            // more than k: extend the window to the left
+            best = Math.max(best, window + maxEnd[i - k]);
         }
 
-        for (int i = k; i < arr.length; i++) {
-            exactK = exactK + arr[i] - arr[i - k];
-            if (exactK > ans) {
-                ans = exactK;
-            }
-            int morethanK = maxsum[i - k] + exactK;
-            if (morethanK > ans) {
-                ans = morethanK;
-            }
-        }
-        return ans;
+        return best;
     }
 
+    public static void main(String[] args) {
+        int[] arr = {5, 6, 7, 4, 3, 6, 4};
+        System.out.println(maxSum(arr, 4)); // 35
+    }
 }

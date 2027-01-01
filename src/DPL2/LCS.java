@@ -26,5 +26,25 @@ public class LCS {
             }
         }
         System.out.println(dp[0][0]);
+
+
+
+        // walk forward through the table to rebuild one LCS
+        StringBuilder result = new StringBuilder();
+        int i = 0;
+        int j = 0;
+
+        while (i < s1.length() && j < s2.length()) {
+            if (s1.charAt(i) == s2.charAt(j)) {
+                result.append(s1.charAt(i));
+                i++;
+                j++;
+            } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+                i++;
+            } else {
+                j++;
+            }
+        }
+        System.out.println(result.toString());
     }
 }

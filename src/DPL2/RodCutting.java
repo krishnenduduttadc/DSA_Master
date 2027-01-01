@@ -27,7 +27,6 @@ public class RodCutting {
                 if(dp[li] + dp[ri] > dp[i]){
                     dp[i] = dp[li] + dp[ri];
                 }
-
                 li++;
                 ri--;
             }
