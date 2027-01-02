@@ -39,7 +39,7 @@ class ShortestPathInDAG {
         }
         stack.push(node); // pushed after all its descendants
     }
-
+    //main
     public static void main(String[] args) {
         List<List<int[]>> adj = new ArrayList<>();
         for (int i = 0; i < 6; i++) adj.add(new ArrayList<>());
