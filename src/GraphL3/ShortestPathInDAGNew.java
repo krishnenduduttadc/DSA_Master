@@ -1,7 +1,7 @@
 package GraphL3;
 import java.util.*;
 
-class ShortestPathInDAG {
+class ShortestPathInDAGNew {
 
     static int[] shortestPath(List<List<int[]>> adj) {
         int n = adj.size();
